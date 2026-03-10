@@ -1,0 +1,19 @@
+name: Compile Pawn
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install Pawn Compiler
+      run: |
+        sudo apt update
+        sudo apt install pawncc
+
+    - name: Compile GM
+      run: |
+        pawncc dayzpr.pwn
